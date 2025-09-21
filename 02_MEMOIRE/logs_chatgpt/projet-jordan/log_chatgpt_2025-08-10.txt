@@ -1,0 +1,65 @@
+📅 Date
+2025-08-10
+
+🎯 Objectif de la session
+Optimiser et finaliser le script implementer_releve_volume_prix_5m_once.py afin :
+
+De créer une grille complète de dates toutes les 5 minutes sur 7 jours pour chaque valeur de valeurs_reference.
+
+D’insérer ces lignes dans releve_volume_prix_5m uniquement si elles n’existent pas.
+
+De ne remplir prix/volume que pour les lignes encore incomplètes.
+
+De réduire la charge mémoire et accélérer l’exécution.
+
+🛠 Actions réalisées
+Vérification de la logique de création de la grille
+
+Confirmé que le script génère bien toutes les 5 minutes pile (HH:00, HH:05, etc.) pour chaque symbole jusqu’à J-7.
+
+Inclus les entrées même si prix ou volume sont NULL (pour un futur remplissage des lacunes).
+
+Contrôle des conditions d’insertion
+
+Modification pour vérifier toutes les colonnes de la ligne cible avant de skipper l’insertion, pas uniquement symbole et date_5min.
+
+Optimisation de la performance
+
+Limitation des chargements massifs à 20 000 lignes pour réduire le temps de traitement.
+
+Conservation d’un fonctionnement entièrement base-only (aucune API externe).
+
+Suivi d’exécution en terminal
+
+Ajout de print() aux étapes clés (génération de grille, recherche des données manquantes, insertion effectuée) pour visualiser l’avancement.
+
+Tests de performance
+
+Relance du script après optimisation : exécution nettement plus rapide que la version précédente.
+
+Pas d’erreurs ni d’interruptions pendant l’exécution.
+
+📄 Scripts/fichiers concernés
+implementer_releve_volume_prix_5m_once.py (modifié)
+
+base_jordan.db (lecture/écriture)
+
+Table SQL valeurs_reference
+
+Table SQL releve_volume_prix_5m
+
+✅ Résultats
+Grille 5 min générée pour 100% des symboles actifs.
+
+Lignes déjà complètes ignorées → gain de temps et évitement de doublons.
+
+Lignes incomplètes mises à jour avec les données disponibles en base.
+
+Script désormais plus rapide et plus stable.
+
+🔜 Prochaines étapes
+Créer un script spécifique de remplissage des lacunes pour compléter prix et volume à partir des sources historiques ou actuelles.
+
+Planifier l’exécution régulière du script de grille pour maintenir la série à jour.
+
+Vérifier la taille de la table releve_volume_prix_5m sur plusieurs semaines pour anticiper toute optimisation de stockage.

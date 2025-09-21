@@ -1,0 +1,45 @@
+# 📅 Session du 2025-08-02
+🔹 Projet actif : projet-jordan
+
+## 🔧 Activité principale
+- Étape active : aucune – discussion préparatoire
+- Tâches effectuées :
+  - Vérification de l’apparition du projet Jordan dans l’interface ChatGPT
+  - Intégration manuelle de la conversation dans le dossier projet
+  - Validation du nom de la discussion : « Projet Jordan – Préparation »
+
+## 👤 Utilisateur
+- Intention(s) ou objectifs exprimés :
+  - Accéder au projet Jordan sur téléphone
+  - Disposer du projet dans la barre latérale de ChatGPT
+- Propositions ou contraintes :
+  - Créer manuellement le projet pour travailler ce week-end
+  - Nommer la conversation comme base de travail
+
+## 🤖 ChatGPT
+- Réponses ou solutions apportées :
+  - Explication des limites de ChatGPT pour gestion manuelle des projets
+  - Confirmation de l’intégration du projet en local uniquement
+- Conseils donnés :
+  - Référencer manuellement la conversation comme projet
+  - Utiliser Carson pour intégrer et suivre le projet Jordan
+
+## ✅ Décisions
+- Intégrer la conversation dans Carson sous le nom « projet-jordan »
+- Créer le fichier projet-jordan.json dans 04_PROJETS (fait)
+- Lancer la phase 1 dès session suivante
+
+## 📦 Avancées notables
+- Création ou modification de fichiers : 
+  - `projet-jordan.json` dans `04_PROJETS`
+- Évolution de l’architecture ou du protocole :
+  - Ajout du projet Jordan dans la structure globale Carson
+- Coordination Carson ↔ IA : 
+  - Aucune action Carson, tout manuel côté utilisateur
+
+## 🔄 Suivi projet
+- Projet en cours : projet-jordan
+- Étape suivante prévue : Définir le cadre d’analyse multi-source
+- Bloc à intégrer dans le prochain `session_prompt_projet-jordan.md`
+
+# Fin du résumé

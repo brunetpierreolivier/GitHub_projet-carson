@@ -1,0 +1,56 @@
+{
+  "nom": "nom-du-projet",
+  "titre": "Titre complet du projet",
+  "description": "Description synthétique des objectifs, méthodes et finalité du projet.",
+  "etat": {
+    "etape": null,
+    "libelle": "Aucune étape en cours"
+  },
+  "etapes": [
+    {
+      "id": 1,
+      "titre": "Nom de l’étape 1",
+      "etat": "à venir"
+    },
+    {
+      "id": 2,
+      "titre": "Nom de l’étape 2",
+      "etat": "à venir"
+    }
+    // ... autres étapes numérotées
+  ],
+  "etapes_detaillees": {
+    "1": {
+      "id": 1,
+      "titre": "Nom de l’étape 1",
+      "outils": ["Outil1", "Outil2"],
+      "objectif": "Objectif principal de l’étape",
+      "sous_taches": [
+        "Sous-tâche 1",
+        "Sous-tâche 2"
+      ],
+      "choix_restants": [
+        "Choix stratégique ou technique 1",
+        "Choix stratégique ou technique 2"
+      ],
+      "etat": "à venir"
+    },
+    "2": {
+      "id": 2,
+      "titre": "Nom de l’étape 2",
+      "outils": ["OutilX", "OutilY"],
+      "objectif": "Objectif principal de l’étape 2",
+      "sous_taches": [
+        "Sous-tâche A",
+        "Sous-tâche B"
+      ],
+      "choix_restants": [
+        "Choix stratégique A",
+        "Choix stratégique B"
+      ],
+      "etat": "à venir"
+    }
+    // ... autres étapes détaillées
+  },
+  "actif": false
+}

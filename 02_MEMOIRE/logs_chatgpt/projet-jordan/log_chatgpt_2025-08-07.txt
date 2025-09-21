@@ -1,0 +1,129 @@
+🧠 LOG DE SESSION GPT – PROJET JORDAN
+📅 Date : 2025-08-07
+📁 Projet : projet-jordan
+📌 Étape active : Automatisation & ajustement des prévisions
+
+━━━━━━━━━━━━━━━━━━━━
+📌 Projets abordés :
+- projet-jordan
+
+📍 Étapes modifiées ou activées :
+- Optimisation initiale des paramètres ARIMA et PREDICTION_IMMEDIATE (script long)
+- Préparation de la mise à jour automatique des paramètres basée sur l'erreur d'évaluation
+
+🧠 Décisions clés :
+- Les paramètres ARIMA sont bien en cours d’optimisation via un script long sur 60 jours.
+- Les paramètres de prédiction immédiate ne sont pas encore entièrement calculés au moment de la session, mais seront surveillés.
+- Un **nouveau script** a été validé pour mettre à jour régulièrement les paramètres :
+  - Toutes les heures via planificateur Windows
+  - Ajustement léger des paramètres si erreur entre prédiction (1h et 24h) et réalité
+  - Écrasement direct dans les tables `parametres_arima` et `parametres_immediats`
+
+📤 Scripts produits :
+- `mise_a_jour_parametres_predictions.py` (ajustement paramétrique horaire)
+- Relecture complète de la logique d’optimisation initiale pour validation
+
+📊 Résumé des échanges :
+- L’utilisateur a validé que le script `backtest_optimize_predictions.py` tourne correctement pour ARIMA.
+- Il a demandé une version complète du **script de mise à jour automatique** basé sur les prédictions réelles vs observées.
+- Le script ajuste ARIMA de ±1 et les prédictions immédiates de ±10% sur les poids.
+- Il sera intégré au planificateur de tâches pour s’exécuter chaque heure automatiquement.
+
+🔧 Intervention IA locale Carson :
+- Non sollicitée directement durant cette session.
+
+#session_carson
+📁 Projet : projet-jordan  
+📅 Date : 2025-08-07  
+🧠 Résumé Carson – Étape : mise à jour des évaluations à 5 minutes  
+
+---
+
+## 🎯 Objectif de la session :
+Mettre à jour le script `evaluation_predictions.py` pour intégrer une évaluation complète des prédictions à horizon 5 minutes, 1h et 24h, avec gestion robuste des données manquantes.
+
+---
+
+## ⚙️ Modifications réalisées :
+1. 🔄 Remplacement des calculs via `iloc` ou `date_exacte` par une recherche au **plus proche** des dates cibles (±30 min).
+2. 📈 Calcul des évolutions réelles :
+   - `evolution_reelle_5m`, `1h`, `24h`
+   - `ecart_5m`, `ecart_1h`, `ecart_24h`
+3. 🌐 Ajout du fallback via API :
+   - `ccxt` (Binance) si source = binance
+   - `yfinance` si source = yahoo
+4. 💾 Sauvegarde automatique dans la base `historique_prix` en cas de récupération API
+5. ✅ Génération d’un script unique, autonome, robuste, prêt à exécuter en tâche planifiée
+6. 📊 Affichage du nombre de lignes traitées avec état d’avancement par horizon temporel
+
+---
+
+## 📂 Fichiers concernés :
+- `evaluation_predictions.py` ✅ réécrit et validé
+
+---
+
+## 🔁 Prochaine étape à lancer dans une nouvelle session :
+Création du script `mise_a_jour_parametres_prediction.py`  
+→ Mise à jour des poids de prédictions immédiates et par corrélation à partir de l’**erreur constatée à 5 minutes**, avec bornes ajustables et remplacement direct des anciens paramètres.
+
+# 📄 LOG DE SESSION GPT – Projet Jordan
+
+📅 **Date** : 2025-08-07  
+💬 **Sujet principal** : Optimisation du script `evaluation_predictions.py`  
+👤 **Utilisateur** : BRUNET PO  
+🤖 **Agent GPT** : ChatGPT-4o
+
+---
+
+## 1. Objectif de la session
+
+Optimiser le script `evaluation_predictions.py` pour :
+
+- Évaluer uniquement la **dernière prédiction non évaluée** par `(symbole, type_indicateur)` ;
+- Ne faire appel à l’**API externe (Yahoo/Binance)** qu’en cas de **donnée manquante pour le relevé à 5 minutes** ;
+- Réaliser les évaluations à 1h et 24h **uniquement à partir des données locales (`historique_prix`)** ;
+- Corriger les erreurs de syntaxe, doublons SQLite, lenteurs de traitement ;
+- Préparer le script à une **exécution automatisée toutes les 5 minutes**.
+
+---
+
+## 2. Actions réalisées
+
+- ✅ Refonte complète du script `evaluation_predictions.py`
+  - Nouvelle requête SQL pour ne conserver qu'une prédiction par `(symbole, type)`
+  - Gestion propre du `INSERT OR IGNORE` pour éviter les erreurs `UNIQUE constraint`
+  - Suppression des appels API inutiles pour les évaluations 1h et 24h
+  - Amélioration de la robustesse de `get_prix_api` (arrondi des dates, fallback fiable)
+- ✅ Test de fonctionnement sans erreur
+- ✅ Confirmation que le script s’exécute rapidement même en absence de prédictions à traiter
+
+---
+
+## 3. Résultats
+
+- 🟢 Script fonctionnel, rapide, robuste
+- 🟡 Aucun traitement effectué lors du test car aucune prédiction en attente
+- 🛠️ Préparation possible pour tâche planifiée Windows ou log automatique par fichier
+
+---
+
+## 4. Prochaines étapes suggérées
+
+- 🔁 Automatiser l’exécution toutes les 5 minutes via `schtasks` ou script `.bat`
+- 📄 Ajouter une écriture automatique dans un fichier log `evaluation.log`
+- 📊 Intégrer un module de visualisation des performances de prédiction (écart, évolution)
+- 🧠 Ajouter une commande `--force` pour recalcul manuel si besoin
+
+---
+
+## 5. Fichiers concernés
+
+- `evaluation_predictions.py` ✅ remplacé
+- `base_jordan.db` (lecture/écriture dans `historique_prix`, `evaluation_predictions`)
+- `valeurs_reference` (source_prix utilisée pour fallback API)
+
+---
+
+
+

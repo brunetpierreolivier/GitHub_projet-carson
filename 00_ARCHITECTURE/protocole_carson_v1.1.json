@@ -1,0 +1,64 @@
+{
+  "version": "1.1",
+  "description": "Protocole de communication stable entre Carson (IA locale) et ChatGPT (IA distante) – version enrichie",
+  "structure": {
+    "étapes_initiales": [
+      "L'utilisateur lance Carson localement",
+      "Carson charge la configuration et le protocole",
+      "Carson affiche les infos de session",
+      "Carson envoie à ChatGPT le résumé du protocole et l’état du projet"
+    ],
+    "règles_fondamentales": {
+      "mémoire_locale": true,
+      "mémoire_chatgpt": "temporaire (pas de rétention automatique)",
+      "protocole_dynamique": true,
+      "mécanisme_mise_à_jour": "triple validation (Carson, ChatGPT, Utilisateur)",
+      "reprise_stable": "le protocole et l'état sont réenvoyés à chaque session"    
+    },
+    "format_transmission": {
+      "vers_chatgpt": "message de session contenant le protocole et l’état",
+      "vers_carson": "injection de directives utilisateur ou réponses ChatGPT"
+    },
+    "résumé_chatgpt": {
+      "description": "À la fin de chaque session, un résumé des échanges entre l’utilisateur et ChatGPT est attendu.",
+      "responsable": "ChatGPT",
+      "emplacement_sauvegarde": "02_MEMOIRE/logs_chatgpt/[nom du projet]/log_chatgpt_[AAAA-MM-JJ].txt",
+      "contenu_attendu": {
+        "type": "texte",
+        "format": "Question/Réponse + Décisions notables",
+        "règle_de_rangement": "par projet, avec date de session et titre optionnel",
+        "fréquence": "1 résumé par session"
+      },
+      "utilisation_par_Carson": {
+        "but": "mémoire persistante, traçabilité, archivage croisé des décisions",
+        "intégration": "facultative mais recommandée pour synchronisation avec IA locale"
+      }
+    }
+
+  },
+  "gpt_to_carson": {
+    "description": "Protocole d'émission des mises à jour de projet depuis ChatGPT vers Carson",
+    "règles": [
+      "Toute action modifiant l’état d’un projet actif doit être formulée ainsi :",
+      "'#maj_carson: [type] | [projet] | [élément] | [détail]'",
+      "Exemples :",
+      "'#maj_carson: terminer_etape | carson-initiation | Étape 3 | Intégration IA locale validée'",
+      "'#maj_carson: ajouter_etape | carson-initiation | Étape 4 | Implémenter appel API vers Ollama'",
+      "Format spécial pour mise à jour d'Étape : '#maj_carson: mise_a_jour_etape | nom-du-projet | Étape X | {\"clé\": \"valeur\"}'"
+    ],
+    "type_de_modifications": [
+      "terminer_etape",
+      "ajouter_etape",
+      "changer_statut",
+      "réorganiser_plan",
+      "modifier_titre",
+      "archiver_projet",
+      "mise_a_jour_etape"
+    ]
+  },
+  "validation": {
+    "type": "triple",
+    "déclenchement": "modification manuelle ou détectée automatiquement",
+    "résolution_conflits": "présentation des arguments de Carson et ChatGPT à l’utilisateur pour arbitrage"
+  }
+}

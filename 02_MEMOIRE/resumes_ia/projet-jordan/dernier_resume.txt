@@ -1,0 +1,20 @@
+Résumé synthétique en 3 parties pour ChatGPT :
+
+1. Activités réalisées :
+   - Création de scripts Python pour la génération des matrices de prix et corrélation, ainsi que pour les prédictions basées sur ces corrélations.
+   - Analyse des résultats obtenus sans filtrer les fortes variations.
+   - Demande du résumé IA par l'utilisateur via la commande `carson.py demander_resume_ia`.
+
+2. Décisions :
+   - Ne pas filtrer les fortes variations pour le moment.
+   - Lancer un résumé des activités réalisées avec la commande `carson.py demander_resume_ia`.
+
+3. Avancées notables :
+   - Étape 1 en cours, étapes 2 à 13 à venir selon la liste fournie.
+   
+ZOOM SUR L’ÉTAPE EN COURS (1 – Définition du cadre d’analyse multi-source (marché, dépêches, réseaux sociaux)) :
+```json
+... // Voir ci-dessus le bloc "ZOOM SUR L'ÉTAPE EN COURS" non interprété ni résumé.
+```
+
+État des étapes selon la liste fournie : Étapes 1 à 6 terminées, 7 en cours, 8 à 10 à venir.

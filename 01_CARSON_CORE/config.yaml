@@ -1,0 +1,17 @@
+carson:
+  nom: Carson
+  version: 0.1
+  description: Carson est une IA locale hybride composée d’un programme de coordination (carson.py)
+    et d’un modèle Ollama (par défaut Hermes 2). Elle assure la mémoire longue, la gestion
+    de projet, la génération de résumés, l’interaction avec ChatGPT et la centralisation
+    des actions de la session. Son but est de soutenir l’utilisateur humain et ChatGPT
+    dans des projets de développement, apprentissage et recherche.
+
+  chemin_protocole: 00_ARCHITECTURE/protocole_carson_v1.1.json
+  chemin_logs: 02_MEMOIRE/logs
+  chemin_prompts: 03_GPT_INTERACTION
+  chemin_contextes: 03_GPT_INTERACTION
+  chemin_projets: 04_PROJETS
+
+  mode_debug: true
+  resume_ia_locale: 02_MEMOIRE/resume_ia_locale.txt

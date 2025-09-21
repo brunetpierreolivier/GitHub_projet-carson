@@ -1,0 +1,112 @@
+📅 Date
+2025-08-09
+
+🧩 Projet concerné
+projet-jordan
+
+🗂️ Étape / Action
+Intégration de la sauvegarde automatique de la base dans routine_1h.py
+
+💬 Résumé de la session
+Tu as précisé vouloir un programme sauvegarde_bdjordan.py qui copie la base base_jordan.db dans un dossier copie_base_de_donnée, en écrasant l’ancienne copie, et en ajoutant la date de la sauvegarde dans le nom.
+
+Les scripts .py nécessaires au projet sont également déplacés dans ce dossier copie pour être modifiés et testés sans impacter la base principale.
+
+Après création du script de sauvegarde, tu as demandé à modifier routine_1h.py pour qu’il appelle ce script au lancement, en partant du fichier routine_1h.py à jour que tu as fourni.
+
+La nouvelle version de routine_1h.py exécute désormais sauvegarde_bdjordan.py en première étape, avant la détection et l’évaluation des valeurs.
+
+Test réalisé avec succès, sauvegarde effectuée et routines intactes.
+
+📌 Décisions notables
+Le dossier copie_base_de_donnée ne contient qu’une seule version de la base et des scripts (pas d’horodatage multiple).
+
+Les modifications des scripts pour pointer vers la base copiée se feront manuellement après la copie.
+
+La sauvegarde est intégrée en amont de la routine pour toujours partir d’un état à jour avant traitement.
+
+📈 Avancées
+Automatisation de la sauvegarde de la base et intégration dans le flux d’exécution horaire.
+
+Sécurisation des tests de scripts sans risque pour la base principale.
+🔍 Actions menées
+Identification des scripts concernés :
+
+calculer_predictions_correlation.pycalculer_predictions_co…
+
+creer_matrice_prix.pycreer_matrice_prix
+
+creer_matrice_correlation.pycreer_matrice_correlati…
+
+Points vérifiés pour chaque script :
+
+Connexion DB → doit utiliser base_jordan.db dans le dossier copie.
+
+Lecture/écriture CSV (matrice_prix.csv / matrice_correlation.csv) → doit pointer vers le dossier copie.
+
+Aucune référence résiduelle à un chemin relatif ou à l’ancienne base dans le dossier principal.
+
+Constats initiaux :
+
+Tous les scripts utilisaient encore des chemins relatifs pour les fichiers CSV ("matrice_prix.csv", "matrice_correlation.csv").
+
+Les connexions à la base étaient encore faites via "base_jordan.db" sans préciser le chemin complet.
+
+Recommandations données :
+
+Ajouter en tête de chaque script :
+
+python
+Copier le code
+import os
+BASE_COPY_DIR = r"C:\Users\UTILISATEUR\projet-carson\04_PROJETS\projet_jordan\base_de_donnees\copie_base_de_donnée"
+Définir les chemins explicites :
+
+python
+Copier le code
+DB_PATH = os.path.join(BASE_COPY_DIR, "base_jordan.db")
+PRIX_CSV_PATH = os.path.join(BASE_COPY_DIR, "matrice_prix.csv")
+CORR_CSV_PATH = os.path.join(BASE_COPY_DIR, "matrice_correlation.csv")
+Remplacer toutes les ouvertures de DB et lectures/écritures de CSV par ces variables.
+
+📌 État final attendu après modification
+creer_matrice_prix.py :
+
+Lit/écrit dans DB_PATH.
+
+Exporte matrice_prix.csv dans PRIX_CSV_PATH.
+
+creer_matrice_correlation.py :
+
+Lit PRIX_CSV_PATH.
+
+Écrit CORR_CSV_PATH.
+
+calculer_predictions_correlation.py :
+
+Lit PRIX_CSV_PATH et CORR_CSV_PATH.
+
+Écrit en base via DB_PATH.
+
+🧪 Étapes de contrôle recommandées
+Créer la matrice des prix :
+
+bash
+Copier le code
+python creer_matrice_prix.py
+→ Vérifier que matrice_prix.csv est bien créé dans le dossier copie.
+
+Créer la matrice de corrélation :
+
+bash
+Copier le code
+python creer_matrice_correlation.py
+→ Vérifier que matrice_correlation.csv est bien créé dans le dossier copie.
+
+Calculer prédictions corrélation :
+
+bash
+Copier le code
+python calculer_predictions_correlation.py
+→ Vérifier que les fichiers CSV sont bien lus depuis la copie et que les insertions en DB se font dans la copie de la base.
+

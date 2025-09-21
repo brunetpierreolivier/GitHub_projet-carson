@@ -1,0 +1,180 @@
+{
+  "nom": "carson-initiation",
+  "titre": "Mise en place de Carson hybride",
+  "description": "Développement du système local Carson, intégration avec ChatGPT et IA locale.",
+  "etat": {
+    "etape": "7",
+    "libelle": "Mise à jour dynamique des états d’étapes (cochage, progression, logs, etc.) et intégration fonctionnelle des macro de modifications par l'IA locale"
+  },
+  "etapes": [
+    {
+      "id": 1,
+      "titre": "Initialisation de l’environnement Python et du dossier projet",
+      "etat": "terminée"
+    },
+    {
+      "id": 2,
+      "titre": "Création du protocole Carson, des fichiers de base (config, logs, prompt)",
+      "etat": "terminée"
+    },
+    {
+      "id": 3,
+      "titre": "Téléchargement et préparation du modèle IA local (Nous-Hermes 2 via Ollama)",
+      "etat": "terminée"
+    },
+    {
+      "id": 4,
+      "titre": "Intégration Carson ↔️ IA locale via API Ollama",
+      "etat": "terminée"
+    },
+    {
+      "id": 5,
+      "titre": "Gestion automatique des projets et chargement de l’état actif",
+      "etat": "terminée"
+    },
+    {
+      "id": 6,
+      "titre": "Résumé IA automatisé & intégré dans le bloc ChatGPT",
+      "etat": "terminée"
+    },
+    {
+      "id": 7,
+      "titre": "Mise à jour dynamique des états d’étapes (cochage, progression, logs, etc.) et intégration fonctionnelle des macro de modifications par l'IA locale",
+      "etat": "en cours"
+    },
+    {
+      "id": 8,
+      "titre": "Ajout d'une interface CLI Carson (terminal)",
+      "etat": "à venir"
+    },
+    {
+      "id": 9,
+      "titre": "(Optionnel) Interface Web utilisateur",
+      "etat": "à venir"
+    },
+    {
+      "id": 10,
+      "titre": "Finalisation Carson v1.0 et déploiement",
+      "etat": "à venir"
+    }
+  ],
+  "etapes_detaillees": {
+    "Étape 1": {
+      "outils": [
+        "Python 3.11",
+        "VS Code",
+        "PowerShell",
+        "pip",
+        "venv"
+      ],
+      "structure_projet": "arborescence /01_CARSON_CORE, /00_ARCHITECTURE, /04_PROJETS, etc.",
+      "répertoire": "C:/Users/UTILISATEUR/projet-carson",
+      "etat": "terminée"
+    },
+    "Étape 2": {
+      "protocole": "protocole_carson_v1.1.json",
+      "fichiers": [
+        "config.yaml",
+        "protocole_carson_v1.1.json",
+        "structure_projets.json",
+        "session_prompt.md"
+      ],
+      "logs": "stockés dans /02_MEMOIRE/logs",
+      "fonctionnalités": [
+        "génération du bloc session",
+        "envoi initial à ChatGPT"
+      ],
+      "etat": "terminée"
+    },
+    "Étape 3": {
+      "titre": "Intégrer Ollama et tester IA locale",
+      "modele": "nous-hermes2-mixtral",
+      "outils": [
+        "Ollama",
+        "Nous-Hermes 2 Mixtral"
+      ],
+      "port": 11434,
+      "fonctionnalité": "ask_local_ai()",
+      "connexion_testée": true,
+      "format_attendu": "Réponse JSON courte et analysable",
+      "objectif": "Permettre à Carson d’envoyer une requête à l’IA locale et d’utiliser la réponse",
+      "objectif_communication": "Réception de réponses IA locale à intégrer dans mes blocs de résumé",
+      "etat": "terminée"
+    },
+    "Étape 4": {
+      "titre": "Intégration Carson ↔️ IA locale via API Ollama",
+      "résumé": "IA locale intégrée via Ollama, tests concluants, interaction JSON stable. Résumé IA auto sauvegardé par étape, enregistrement différencié ChatGPT à venir.",
+      "etat": "terminée"
+    },
+    "Étape 5": {
+      "titre": "Gestion automatique des projets et chargement de l’état actif",
+      "objectifs": [
+        "Charger automatiquement le projet actif à l’ouverture de Carson",
+        "Maintenir à jour les statuts d’étape et la progression",
+        "Éviter les erreurs en cas de fichiers manquants ou mal nommés"
+      ],
+      "sous_taches": [
+        "5.1 – Intégrer les projets à venir absents pour l’instant",
+        "5.2 – Lister tous les projets existants (.json valides dans 04_PROJETS)",
+        "5.3 – Déterminer le projet actif (1 seul → activer / plusieurs → choix utilisateur)",
+        "5.4 – Charger l’étape en cours (etapes + etapes_detaillees)",
+        "5.5 – Afficher les infos utiles dans le terminal + générer le bloc ChatGPT",
+        "5.6 – Ajouter fallback de sécurité si aucun projet actif n’est détecté",
+        "5.7 – Générer un fichier session_prompt_[nom_projet].md si absent",
+        "5.8 – Utiliser automatiquement ce fichier selon le projet actif"
+      ],
+      "résumé": "Cette étape vise à automatiser le repérage du projet actif à l’ouverture, la lecture de l’étape en cours, l’affichage structuré de ces données, la sécurisation du processus et l’appel automatique du fichier session_prompt du projet courant.",
+      "etat": "terminée"
+    },
+    "Étape 6": {
+      "titre": "Résumé IA automatisé & intégré dans le bloc ChatGPT",
+      "objectifs": [
+        "Générer un résumé de l’ensemble des sessions précédentes via l’IA locale (Hermes)",
+        "Inclure un résumé détaillé de la dernière session utilisateur/chatGPT si elle existe",
+        "Afficher l’état courant du projet (étapes, sous-tâches) à partir du fichier `projet_carson.json`",
+        "Fournir un résumé lisible, synthétique et utilisable directement par ChatGPT",
+        "Intégrer automatiquement ce résumé dans le bloc `🧠 Résumé Carson – <étape>` du fichier `session_prompt_<projet>.md`",
+        "Envoyer ce fichier à ChatGPT au démarrage de la session suivante (déjà actif)"
+      ],
+      "sous_taches": [
+        "6.1 – Rechercher les fichiers de log disponibles pour le projet dans `/logs_chatgpt/<projet>/` et gérer les cas suivants : aucun, un seul ou plusieurs logs",
+        "6.2 – Générer, via Hermès, un résumé structuré et complet conforme à `log_gpt_structure.md`, fusionnant synthèse des anciennes sessions, détail de la dernière, état projet, et prêt à l’insertion directe dans le `session_prompt_<projet>.md`",
+        "6.3 – Supprimée (fusion avec 6.2)",
+        "6.4 – Écraser automatiquement le bloc `🧠 Résumé Carson – <étape>` dans `session_prompt_<projet>.md` avec le résumé généré",
+        "6.5 – Vérifier l'intégrité du fichier `.md` après modification",
+        "6.6 – Afficher dans le terminal un message de confirmation clair, ou un avertissement si l'opération a échoué",
+        "6.7 – Ajouter en fin de session un rappel automatique à l'utilisateur pour produire le fichier `.txt` correspondant, basé sur le modèle `log_gpt_structure.md`",
+        "6.8 – Ajouter un rappel permanent de cette règle dans `session_prompt_structure.md` pour transmission systématique à ChatGPT"
+      ],
+      "etat": "terminée"
+    },
+    "Étape 7": {
+      "titre": "Mise à jour dynamique des états d’étapes (cochage, progression, logs, etc.) et intégration fonctionnelle des macro de modifications par l'IA locale",
+      "objectifs": [
+        "Mettre à jour automatiquement l’étape ‘en cours’ selon les validations",
+        "Permettre d’ajouter dynamiquement des sous-étapes ou validations utilisateur",
+        "Archiver les validations dans les logs avec date + auteur (facultatif)",
+        "Permettre la prise en charge par l'IA locale des macros de modification prévues dans le protocole carson"
+      ],
+      "etat": "en cours"
+    },
+    "Étape 8": {
+      "titre": "Ajout d'une interface CLI Carson (terminal)",
+      "objectifs": [
+        "Permettre à l’utilisateur d’interagir avec Carson via menu terminal",
+        "Afficher les projets, étapes, résumés, historiques",
+        "Proposer des options pour modifier le projet ou poser une question à l’IA locale"
+      ],
+      "etat": "à venir"
+    },
+    "Étape 9": {
+      "titre": "(Optionnel) Interface Web utilisateur",
+      "etat": "à venir"
+    },
+    "Étape 10": {
+      "titre": "Finalisation Carson v1.0 et déploiement",
+      "etat": "à venir"
+    }
+  },
+  "actif": true
+}

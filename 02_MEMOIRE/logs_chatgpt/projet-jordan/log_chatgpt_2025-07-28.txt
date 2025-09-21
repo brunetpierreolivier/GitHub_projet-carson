@@ -1,0 +1,13 @@
+# Résumé de session – 2025-07-28
+
+🔹 Projet IA-Boursière (préparation initiale)
+
+- Objectifs posés : collecte + croisement données boursières/journalistiques
+- Prémices d’un plan :
+   - Historique, corrélations, modèle prédictif
+   - Détection des liens entre info et variations de cours
+
+📁 Projets modifiés :
+- ia-boursiere (initialisation, étape 1 activée)
+
+# Fin du résumé

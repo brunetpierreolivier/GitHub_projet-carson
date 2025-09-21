@@ -1,0 +1,53 @@
+📜 LOG GPT – SESSION DU 2025-08-06
+🧩 Projet : Jordan
+🗓️ Date : 2025-08-06
+👤 Utilisateur : BRUNET PO
+1. Objectif de la session
+Corriger et harmoniser le format des dates dans toute la base de données base_jordan.db afin d'assurer une compatibilité totale avec les scripts d'analyse, notamment evaluation_predictions.py.
+
+Vérifier le bon fonctionnement post-correction de l'ensemble des scripts.
+
+Identifier et corriger les erreurs liées aux types de dates et aux conversions datetime, avec une normalisation vers ISO 8601 en UTC.
+
+Générer un script de mise à jour automatique des dates pour uniformisation.
+
+2. Avancées majeures
+✅ Création et exécution d’un script correcteur des dates : mise_a_jour_dates_base.py
+
+Sauvegarde préalable automatique réalisée.
+
+Correction effectuée sur les tables : historique_prix, prix_actuels, evaluation_predictions, analyse_valeurs, parametres_arima.
+
+📊 Résultat : toutes les dates converties au format ISO 8601 UTC (avec heure et fuseau).
+
+✅ Vérification post-correction : evaluation_predictions.py exécuté sans erreur de format ; 4358 prédictions encore en attente 24h.
+
+✅ Tous les scripts ont été corrigés pour inclure datetime.now(timezone.utc) à la place de datetime.utcnow(), avec normalisation des comparaisons.
+
+✅ Correction et stabilisation complète des erreurs TypeError et AttributeError liées aux dates.
+
+3. Problèmes rencontrés et résolus
+⚠️ Problème initial : dates en formats hétérogènes ou erronés (None, 0, sans timezone) provoquant des erreurs dans les comparaisons de type now >= date_xh.
+
+⚠️ Erreur lors de l'exécution initiale du correcteur : colonne id inexistante dans certaines tables. Correction du script pour s’adapter aux noms réels.
+
+⚠️ Détection post-correction : 0 relevé complet (24h), confirmant que toutes les prédictions sont encore récentes.
+
+✅ Résolution : toutes les dates ont été converties de manière uniforme, ce qui garantit une future évaluation correcte après le passage du délai.
+
+4. Prochaines étapes
+⏳ Attendre que 24h se soient écoulées pour que les prédictions puissent être évaluées (script evaluation_predictions.py à relancer).
+
+🛠️ Lors des automatisations futures, prévoir :
+
+Une normalisation immédiate des dates à l’insertion.
+
+Un contrôle systématique du format date dans tous les nouveaux scripts (via fonction commune).
+
+Un éventuel log automatique de conversion date lors des relevés.
+
+5. Fichiers modifiés
+Scripts corrigés : evaluation_predictions.py, collecteur_historique.py, collecteur_actuels.py, mise_a_jour_arima.py, etc.
+
+Nouveau script ajouté : mise_a_jour_dates_base.py (exécution locale recommandée).
+

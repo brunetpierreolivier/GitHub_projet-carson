@@ -1,0 +1,29 @@
+📝 Log GPT – Projet Jordan – Collecte de Données
+📅 Date : 2025-08-05
+💻 Sujet : Collecte valeurs actuelles – Planification et cohérence historique
+1. Objectif de la session
+Mettre en place une collecte automatisée des valeurs actuelles toutes les 10 minutes, en cohérence avec la base de données existante base_jordan.sqlite, et intégrer les données dans la table prix_actuels. Vérification de la compatibilité avec la table historique_prix.
+
+2. Avancées réalisées
+Étape	Action
+✅	Création script collecteur_actuels.py avec enrichissement des colonnes (prix_ouverture_jour, prix_precedent, etc.) et calcul automatique des croissances.
+✅	Correction erreur NoneType doesn't define __round__ method via filtrage des données absentes.
+✅	Création d’un .bat pour lancer la collecte en double-cliquant.
+✅	Planification de la tâche sous Windows : déclenchement au démarrage et toutes les 10 min via Planificateur de tâches.
+✅	Vérification du fonctionnement du .bat (pas d’interface visible).
+✅	Vérification du script : insertion dans prix_actuels et mise à jour cohérente de historique_prix.
+✅	Détection d’une incohérence potentielle entre collecte 10 min et résolution historique 15 min.
+✅	Décision : maintenir 15 min pour toutes les valeurs pour l’instant ; évolution possible vers 1 min pour le portefeuille actif plus tard.
+
+3. Décisions importantes
+📊 Base historique : insertion toutes les 15 minutes uniquement (temporairement).
+
+🔁 Fréquence de collecte : maintenue à 10 min mais les données seront insérées toutes les 15 min seulement pour l’instant.
+
+📅 Automatisation validée : tâche Windows fonctionnelle.
+
+🔮 Prévision : intégration granulaire minute pour valeurs du portefeuille à venir.
+
+4. Prochaine étape
+➡️ Créer un système de collecte ultra-fréquent (toutes les 1 min) réservé au portefeuille actif, dès que celui-ci sera opérationnel.
+➡️ Implémentation de la logique IA d’achat/vente basée sur ces données.

@@ -1,0 +1,53 @@
+
+---
+
+# 2. 📝 Log GPT – Session actuelle (discussion préalable, 2025-08-03)
+
+```markdown
+# 📅 Session du 2025-08-03
+🔹 Projet actif : projet-jordan
+
+## 🔧 Activité principale
+- Étape active : aucune – début du projet, intégration initiale
+- Tâches effectuées :
+  - Simulation de prévisions boursières sur 5 valeurs
+  - Identification de sources de données historiques et temps réel
+  - Discussion sur les API et sur la méthode de récupération continue
+  - Début de mise en place du prompt de session Carson
+
+## 👤 Utilisateur
+- Intention(s) ou objectifs exprimés :
+  - Vérifier la fiabilité de prédictions boursières à court terme
+  - Mettre en place un système hybride local/ChatGPT pour automatiser l’analyse boursière
+- Propositions ou contraintes :
+  - Utilisation via 4G+, système léger, sans cloud obligatoire
+  - Contrôle utilisateur sur les décisions d’investissement
+
+## 🤖 ChatGPT
+- Réponses ou solutions apportées :
+  - Simulation d’évolution boursière avec estimation sur 1h
+  - Proposition d’architecture hybride IA locale / GPT
+  - Préparation du prompt de session + log formaté
+- Conseils donnés :
+  - Recommandation de Finnhub ou yfinance pour données fréquentes
+  - Structuration des tâches entre IA locale rapide (Hermes2) et GPT stratégique
+
+## ✅ Décisions
+- Utiliser Hermes2 pour veille haute fréquence, GPT pour analyse stratégique
+- Créer un fichier session_prompt_projet-jordan.md
+- Créer un log de session GPT par session
+
+## 📦 Avancées notables
+- Création ou modification de fichiers : 
+  - `session_prompt_projet-jordan.md` dans `03_GPT_INTERACTION`
+- Évolution de l’architecture ou du protocole :
+  - Début de mise en place du projet Jordan via Carson
+- Coordination Carson ↔ IA : 
+  - Respect du protocole v1.1 pour résumés de session et logs
+
+## 🔄 Suivi projet
+- Projet en cours : projet-jordan
+- Étape suivante prévue : Définir le cadre d’analyse multi-source (étape 1)
+- Bloc à intégrer dans le prochain `session_prompt_projet-jordan.md`
+
+# Fin du résumé

@@ -1,0 +1,61 @@
+📅 Session du 2025-07-28
+🔹 Projet actif : carson-initiation
+
+- Étape 4 activée : Intégration Carson ↔️ IA locale via Ollama.
+- Plusieurs prompts ont été envoyés à l'IA locale pour tester son rôle et ses capacités (résumé, accompagnement, empathie).
+- Résultat : Ollama répond bien, format JSON maîtrisé, résumé propre.
+- Correction de la répétition du bloc de session : ✅
+- Configuration de `config.yaml` corrigée (notamment clé `chemin_contextes`).
+- Discussion sur :
+   - Résumé automatique des sessions
+   - Création future de .exe Carson
+   - Protocole de fin de session (résumé IA + clean mémoire ChatGPT)
+   - Potentiel d’usage de l’IA locale dans des projets comme IA Boursière
+
+👤 Utilisateur :
+- Souhaite automatiser la génération et l’envoi du résumé Carson (rôle IA locale + étape)
+- Propose que le résumé soit généré à chaque étape, avec sauvegarde dans un bloc clair
+
+🤖 ChatGPT :
+- Valide la pertinence d’un résumé structuré par étape
+- Conseille la création de fichiers dans `02_MEMOIRE/logs_chatgpt/[projet]/`
+- Ajoute que cela n’alourdit pas la mémoire de ChatGPT
+
+✅ Décisions :
+- Intégration automatique d’un résumé par étape généré par Carson
+- Utilisation d’un fichier texte par projet/jour
+- Pas de surcharge mémoire anticipée côté ChatGPT
+
+📦 Décisions notables :
+- Créer un fichier `.json` par projet pour IA locale
+- Résumé formaté à inclure dans `résumé_session` de chaque projet
+- Prévoir macros Carson pour enregistrer choix/méthodes/outils
+
+🔹 Reprise sur le projet : carson-initiation
+
+- Résumé Carson global généré puis intégré à `session_prompt_carson-initiation.md` ✅
+- Suppression volontaire des lignes résumant l’étape 4 dans ce fichier
+- Proposition acceptée : automatiser l’envoi du bon fichier .md à ChatGPT selon projet actif
+- Décision de créer un fichier `session_prompt_<projet>.md` distinct par projet
+- Ajout de deux sous-étapes à l’étape 5 :
+   - Génération automatique d’un fichier session_prompt par projet
+   - Appel dynamique du fichier approprié par Carson selon projet sélectionné
+
+🤖 ChatGPT :
+- Confirme l’intérêt d’un résumé global par projet envoyé à l’ouverture de session
+- Suggère de ne pas envoyer tout le programme à ChatGPT, mais le résumé structuré oui
+- Propose une structure de session claire intégrée dans `session_prompt`
+
+👤 Utilisateur :
+- Souhaite activer ces fonctions dès l’étape 5
+- A mis à jour le JSON projet Carson à la main suite à la dernière proposition
+
+✅ Décisions :
+- Automatiser la sélection du fichier résumé selon projet actif
+- Inclure cette action dans les prochaines tâches de l’étape 5
+- Valider que Carson peut à terme générer seul le `session_prompt_<projet>.md`
+
+📁 Projets concernés :
+- carson-initiation (étape 5 étendue)
+
+# Fin du résumé

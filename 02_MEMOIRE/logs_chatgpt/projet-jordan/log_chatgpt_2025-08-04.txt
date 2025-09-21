@@ -1,0 +1,37 @@
+# Log ChatGPT – Projet Jordan – 2025-08-04
+
+## 📁 Projet : projet-jordan
+## 📌 Étape : 1 – Définition du cadre d’analyse multi-source (marché, dépêches, réseaux sociaux)
+
+---
+
+## 🔹 Objectif de la session :
+Clarifier la méthode de création d’une base de données de valeurs boursières, cryptos et forex 100% réelles pour Projet Jordan. Identifier les sources fiables (Yahoo Finance, Binance, Investing.com) et établir un protocole d'importation et de vérification des données sans aucune simulation.
+
+---
+
+## 🔍 Points abordés :
+1. ⚠️ Problème d'importation de données via fichier valeurs_liquides.csv : symboles dupliqués, base vidée après nettoyage.
+2. 🔧 Correction du script nettoyer_base.py pour éviter la suppression erronée des valeurs uniques.
+3. 🧠 Discussion sur les symboles Yahoo vs Binance pour cryptos – conversion des symboles validée.
+4. 📊 Explication des types ETF, ADR et leur rôle dans la diversification de la base.
+5. 🎯 Construction manuelle d’une base d’environ 500 actions, 50 ETF, 100 crypto réelles.
+6. ✅ Refus explicite de toute simulation ou test : les données doivent être réelles et exploitables.
+7. 🔄 Choix de Yahoo Finance comme source actions/ETF et Binance comme source pour les cours crypto.
+8. 📥 Préparation à la collecte dynamique des données avec contrôle des symboles inconnus.
+
+---
+
+## 📌 Décisions :
+- Aucune donnée simulée ne sera utilisée dans Projet Jordan.
+- Le fichier valeurs_liquides.csv sera généré manuellement à partir de sources réelles (Yahoo Finance pour actions/ETF, Binance pour crypto, Investing/Finnhub pour forex).
+- La récupération des cours se fera via Binance, yfinance, et Finnhub, avec contrôle d’erreur sur les symboles.
+
+---
+
+## ✅ Prochaine étape :
+1. Générer un fichier valeurs_liquides.csv propre, avec 500+ valeurs réelles uniques.
+2. Adapter collecteur_donnees.py pour :
+   - Lire ce fichier.
+   - Récupérer les cours automatiquement.
+   - Afficher une alerte pour tout symbole non reconnu.

@@ -1,0 +1,51 @@
+📅 Date : 2025-08-05
+📁 Projet : projet-jordan
+🧱 Étape : Développement critère PREDICTION_CORRELATION
+
+---
+
+🎯 Objectif de la session :
+Mettre en place le 3e critère de prédiction (basé sur corrélations), avec génération automatique des matrices de prix et corrélation, récupération des données manquantes et intégration dans la base.
+
+---
+
+⚙️ Actions réalisées :
+
+1. **Script `creer_matrice_prix.py`**
+   - Ajout récupération automatique données manquantes (Yahoo / Binance selon `source_prix`)
+   - Format ISO datetime géré correctement (`format='ISO8601'`)
+   - Résultat : `matrice_prix.csv` générée pour 640 valeurs, couvrant 2023-08-06 à 2025-08-05
+
+2. **Script `creer_matrice_correlation.py`**
+   - Calcul matrice de corrélation Pearson
+   - Résultat : `matrice_correlation.csv` générée pour 640 valeurs
+
+3. **Script `calculer_predictions_correlation.py`**
+   - Prédictions générées sur base des 10 valeurs les plus corrélées à chaque actif (r ≥ 0.8 ou r ≤ -0.8)
+   - Calcul de variation 1h et 24h réelle
+   - Insertion dans `analyse_valeurs` avec type_indicateur = `PREDICTION_CORRELATION`
+   - Résultat : 613 valeurs analysées
+
+4. **Analyse des résultats**
+   - Détection de cas réels avec variations très fortes (+1400%) affectant fortement les prédictions par corrélation
+   - Décision : ne pas filtrer ces cas pour le moment, en attente de phase d’évaluation critère vs. réalité
+
+---
+
+🛠️ Scripts concernés :
+- `creer_matrice_prix.py`
+- `creer_matrice_correlation.py`
+- `calculer_predictions_correlation.py`
+
+---
+
+📌 Décision de l’utilisateur :
+- Ne pas filtrer les fortes variations.
+- Lancer `carson.py demander_resume_ia` pour résumer la session.
+- Clôture de la session aujourd’hui après ce résumé.
+
+---
+
+🔜 Étape suivante :
+Mettre en place le **système d’évaluation automatique** des prédictions vs. réalité pour les 3 critères (ARIMA, immédiat, corrélation).
+

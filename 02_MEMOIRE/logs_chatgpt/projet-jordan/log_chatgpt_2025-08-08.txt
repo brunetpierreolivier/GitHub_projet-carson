@@ -1,0 +1,547 @@
+📄 Log GPT – projet_jordan – 2025-08-08
+1. Date & contexte
+Date : 2025-08-08
+
+Projet : projet_jordan
+
+Fichier(s) concernés : evaluation_predictions.py
+
+Contexte : Optimisation du script d’évaluation pour ne conserver que l’évaluation à 5 minutes et simplifier la logique, tout en ajoutant des sécurités.
+
+2. Objectifs
+Supprimer l’évaluation à 1h et 24h pour se concentrer uniquement sur 5 minutes.
+
+Ajouter un court-circuit pour ignorer le calcul si evolution_reelle_5m == 0.
+
+Optimiser la fenêtre de recherche pour prix_5min à [now - 6 min → now - 4 min] au lieu de 1 → 9 min afin d’éviter les doublons avec prix_date.
+
+Fournir un rapport final synthétique (lignes complètes, ignorées, API réussies, API échouées).
+
+Conserver toutes les fonctions utiles (get_prix_api, trouver_prix_reel) mais les recentrer sur l’utilisation 5 min uniquement.
+
+3. Modifications apportées
+Fenêtre de recherche resserrée :
+
+python
+Copier le code
+date_min = (cible_5m - timedelta(minutes=1)).isoformat()
+date_max = (cible_5m + timedelta(minutes=1)).isoformat()
+Suppression des blocs 1h et 24h (calculs, updates et API inutiles).
+
+Ajout d’un bloc de filtrage :
+
+python
+Copier le code
+if abs(evol_5m) < 0.0001:
+    print(f"⏩ Ignoré ID={id_eval} : évolution 5m = 0% (valeurs identiques)")
+    nb_ignorees += 1
+    continue
+Recentrage API : get_prix_api() conserve uniquement les cas Binance et Yahoo minute, suppression du reste.
+
+Rapport final affichant les compteurs :
+
+cpp
+Copier le code
+📊 Évaluation 5m terminée.
+✅ Lignes complètes : X
+⛔ Lignes ignorées  : Y
+🌐 API réussies     : Z
+❌ API échouées     : W
+4. Résultat attendu
+Plus de faux 0% causés par des valeurs quasi identiques entre prix_date et prix_5min.
+
+Script plus rapide et plus clair.
+
+Comptage précis des traitements effectués.
+
+API uniquement appelées si nécessaire.
+
+5. Points à surveiller
+Vérifier sur plusieurs cycles que la fenêtre [4–6 min] capture bien les bonnes valeurs et ne génère pas trop de valeurs ignorées.
+
+Contrôler que la base reste cohérente après plusieurs exécutions (pas de lignes figées à NULL par manque de relevé).
+
+📝 Log ChatGPT – Session du 08/08/2025
+📅 Date
+08/08/2025
+
+📁 Projet
+projet-jordan
+
+🧩 Étape concernée
+Analyse et optimisation des scripts de prédiction (calculer_predictions_[méthode].py)
+
+📌 Objectif de la session
+Examiner les scripts de calcul de prédictions (correlation, arima, immediates).
+
+Supprimer les calculs de prédictions à 1h et 24h, ne conserver que les calculs 5 minutes.
+
+Vérifier et confirmer la pertinence des index utilisés dans les scripts par rapport à evaluation_predictions.py.
+
+Diagnostiquer et expliquer l’erreur ValueError: too many values to unpack (expected 2).
+
+🛠 Actions réalisées
+calculer_predictions_correlation.py
+
+Revue complète du code.
+
+Suppression prévue des calculs et insertions pour +1h et +24h.
+
+Conservation de la logique et du traitement des données irrégulières.
+
+Intégration des optimisations d’index pour cohérence avec evaluation_predictions.py.
+
+Explication d’une erreur précédente : boucle for symb, p5m in resume: alors que chaque élément de resume contenait plus de deux valeurs.
+
+calculer_predictions_arima.py
+
+Analyse du script actuel.
+
+Identification des sections à retirer (calculs 1h et 24h).
+
+Vérification des index SQL (idx_eval_pred_time, idx_hist_releve, idx_prix_actuels) → validés.
+
+Proposition de simplification pour ne calculer et insérer que pred_5m_pct.
+
+Gestion d’erreurs
+
+Explication de l’erreur name 'NULL' is not defined : remplacer NULL par None en Python lors d’insertion en base.
+
+✅ Décisions validées
+Ne conserver que les prédictions à 5 minutes dans tous les scripts de calcul.
+
+Supprimer les parties +1h et +24h.
+
+Conserver les index actuels car ils sont cohérents et optimisent déjà les requêtes.
+
+Maintenir la logique anti-doublons et de filtrage actuelle.
+
+📅 Prochaines étapes
+Réécrire calculer_predictions_arima.py et calculer_predictions_immediates.py en appliquant les mêmes principes que pour calculer_predictions_correlation.py.
+
+Tester après modification pour confirmer le bon fonctionnement et la rapidité des scripts.
+📓 LOG GPT – Session Projet Jordan
+
+1. Date & Heure
+08/08/2025 – 11:40
+
+2. Sujet principal
+Vérification des ordres de colonnes dans les INSERT SQL du script calculer_predictions_arima.py (et autres scripts liés) pour s'assurer qu’ils correspondent à la structure réelle des tables de base_jordan.db.
+
+3. Points discutés
+Constat que certains INSERT peuvent avoir un ordre de valeurs différent de l’ordre réel des colonnes dans la base.
+
+Rappel : en SQLite, si on ne précise pas les colonnes après INSERT INTO, il faut absolument respecter l’ordre exact de création de la table.
+
+Risques identifiés :
+
+UNIQUE constraint failed
+
+datatype mismatch
+
+Mauvaise insertion silencieuse (valeurs dans mauvaises colonnes)
+
+Bonne pratique confirmée : toujours préciser la liste des colonnes dans les INSERT, comme déjà fait dans evaluation_predictions.py.
+
+Proposition : extraire la structure réelle de analyse_valeurs et evaluation_predictions depuis base_jordan.db et la comparer aux INSERT existants pour corrections ciblées.
+
+4. Décisions / Actions
+✅ Confirmer que tous les INSERT utilisent une liste explicite de colonnes.
+
+✅ Lister les divergences potentielles en comparant le schéma de la base avec le code.
+
+⏳ Étape à faire : extraction du schéma complet des tables clés (analyse_valeurs, evaluation_predictions, prix_actuels, historique_prix) et alignement des INSERT.
+
+5. Prochaine étape
+Exécuter une commande SQLite pour récupérer le schéma exact :
+
+sql
+Copier le code
+.schema analyse_valeurs
+.schema evaluation_predictions
+.schema prix_actuels
+.schema historique_prix
+Comparer avec les INSERT des scripts et corriger si nécessaire.
+🗓️ Date
+2025-08-08
+
+🧩 Projet concerné
+projet-jordan
+
+🎯 Objectif de la session
+Mettre à jour le script calculer_predictions_immediates.py pour :
+
+Utiliser les poids par symbole depuis la table parametres_immediats (avec fallback 0.4/0.2 par défaut).
+
+Gérer les bornes min/max pour les poids si elles existent dans la table.
+
+Travailler uniquement sur les prédictions 5 minutes (suppression 1h et 24h).
+
+Utiliser une fenêtre de ±4 minutes pour la récupération des données (base + API).
+
+Ajouter WAL, busy_timeout et retry commit.
+
+Générer un rapport détaillé en fin d’exécution.
+
+Corriger l’erreur no such column: borne_min_poids_volume_ratio en ajoutant dynamiquement la détection des colonnes dans le script.
+
+Préparer un script SQL Python séparé pour ajouter les colonnes de bornes à la table parametres_immediats (valeurs par défaut : -10 et 10).
+
+🛠️ Actions réalisées
+Analyse du besoin
+
+Lecture et compréhension du code actuel de calculer_predictions_immediates.py.
+
+Identification des points à modifier selon la liste transmise par l’utilisateur.
+
+Refonte du script
+
+Intégration d’une détection dynamique des colonnes de bornes via PRAGMA table_info.
+
+Clamping des poids si les colonnes existent.
+
+Fenêtre ±4 min appliquée à toutes les recherches (base et API Yahoo/Binance).
+
+Calcul et insertions uniquement pour la prédiction à 5 minutes.
+
+Ajout de logs détaillés par symbole dans un rapport final.
+
+Prévention de l’erreur de colonne manquante
+
+Modification du code pour éviter toute référence SQL à une colonne absente.
+
+Création du script d’ajout des bornes
+
+Script Python autonome ajoutant borne_min_poids_volume_ratio, borne_max_poids_volume_ratio, borne_min_poids_volatilite_ratio et borne_max_poids_volatilite_ratio dans parametres_immediats avec valeurs par défaut -10 et 10.
+
+Gestion du cas où les colonnes existent déjà (message d’info, pas d’erreur).
+
+📌 Décisions
+Les bornes seront utilisées automatiquement par calculer_predictions_immediates.py dès qu’elles sont présentes dans la table.
+
+Pas de modification du calcul de la prédiction immédiate autre que celles prévues (on laisse l’ajustement des poids au système de recalcul dynamique par symbole).
+
+Les insertions en doublon ne sont pas bloquantes à ce stade.
+
+📊 État final
+Nouveau calculer_predictions_immediates.py prêt à l’emploi.
+
+Script d’ajout des colonnes de bornes livré.
+
+Prêt pour exécution et tests avec la base mise à jour.
+
+🚀 Étapes suivantes
+Exécuter le script d’ajout des colonnes de bornes sur base_jordan.db.
+
+Relancer calculer_predictions_immediates.py et vérifier que les logs affichent bien les poids clampés si nécessaire.
+
+Observer le comportement en production et ajuster les bornes si besoin.
+📅 Date et heure
+2025-08-08 — 14h
+
+📂 Projet concerné
+projet-jordan
+
+🎯 Objectif de la session
+Analyser le script calculer_predictions_immediates.py et vérifier :
+
+S’il interroge bien la base (prix_actuels, historique_prix) avant d’appeler les APIs.
+
+La cause des messages du type Failed download et lenteurs d’exécution.
+
+Ajouter un bloc alternatif de récupération Yahoo pour limiter les problèmes d’intraday.
+
+🔍 Actions réalisées
+Lecture complète du script calculer_predictions_immediates.py.
+
+Vérification de la séquence de récupération des données : base en priorité → API en fallback.
+
+Confirmation que get_price_from_api_then_db() est bien construit dans cet ordre.
+
+Observation : l’exécution était bloquée par les appels API longs (notamment Yahoo en intraday).
+
+Proposition d’un bloc modifié pour fetch_points_yahoo() avec tentative multi-intervalles (1m, 5m) et auto_adjust=True afin de réduire les échecs.
+
+Identification que certains symboles OTC ou délistés (ex : COGQF, PENDLE) provoquent des retours vides côté Yahoo, ce qui déclenche l’avertissement.
+
+⚠️ Problèmes relevés
+Temps d’exécution trop long : dû aux appels successifs API pour chaque symbole quand la donnée n’est pas trouvée en base.
+
+Yahoo intraday indisponible pour certaines valeurs → génère des warnings récurrents.
+
+Binance/Yahoo : pas de gestion d’un fallback multi-source si la source principale échoue.
+
+💡 Décisions / Modifications
+Conserver l’ordre base → API.
+
+Limiter Yahoo à deux intervalles (1m puis 5m) pour réduire les délais et augmenter la probabilité de trouver des données.
+
+Ajouter auto_adjust=True pour éviter certains retours vides.
+
+Garder la fenêtre ±4 minutes autour de NOW et NOW-5m.
+
+📌 Prochaines étapes
+Intégrer le bloc modifié dans fetch_points_yahoo().
+
+Tester sur un échantillon réduit de symboles pour mesurer le gain de temps.
+
+Évaluer l’intérêt d’un fallback croisé Yahoo ↔ Binance pour les valeurs non trouvées.
+🗒️ Log session ChatGPT
+Date : 2025-08-08
+Projet : projet-jordan
+Sujet : Routine 5 min — décalage horaire relevés
+
+Résumé de la session
+Objectif : relancer et tester la routine 5 minutes pour assurer la collecte régulière des données dans prix_actuels.
+
+routine_5minute.py a été configurée pour exécuter uniquement collecteur_actuels.py via le planificateur des tâches Windows.
+
+Vérification effectuée dans la base après exécution : constat d’un décalage de ~2h entre l’heure locale d’exécution et la date UTC enregistrée dans la base.
+
+Hypothèse : différence due à l’enregistrement en UTC dans la base, alors que l’utilisateur vérifie en heure locale.
+
+Confirmation : les données provenant de Yahoo Finance et Binance sont enregistrées en UTC, ce qui explique l’écart apparent mais ne pose pas de problème pour les requêtes internes (tant que tout est en UTC).
+
+Décisions
+Conserver l’enregistrement UTC dans prix_actuels pour cohérence avec le reste du projet.
+
+Ne pas modifier le fuseau dans la base, mais garder en tête la conversion pour les vérifications manuelles.
+
+Prochaines étapes
+Surveiller les prochaines exécutions pour confirmer qu’aucune donnée n’est réellement manquante.
+
+Passer à la programmation complète de la routine dans le planificateur Windows.
+
+📅 Date
+2025-08-08
+
+🧩 Sujet
+Optimisation du script evaluation_predictions.py pour exploiter en priorité les données déjà présentes en base (tables historique_prix et prix_actuels) et élargissement du critère de sélection des lignes à évaluer.
+
+📜 Contexte
+Le script actuel appelle encore les API Yahoo/Binance pour récupérer les prix manquants, ce qui introduit une latence inutile depuis que les données sont mises à jour toutes les 5 minutes en base.
+De plus, la sélection des lignes à évaluer ne concerne que la dernière prédiction 5 minutes par symbole/type. L’objectif est de :
+
+exploiter uniquement les données locales déjà présentes,
+
+élargir la recherche pour traiter toutes les lignes de moins de 24h,
+
+appliquer une fenêtre de recherche de prix à ±2 minutes autour de la date cible pour plus de tolérance,
+
+ne traiter que les lignes avec pred_5m_pct non vide et ecart_5m encore nul.
+
+🔍 Points clés discutés
+Suppression des appels API
+→ Considéré faisable et recommandé pour réduire la latence.
+→ Les données étant complètes et mises à jour très fréquemment, l’API devient un backup inutile pour ce script.
+
+Fenêtre temporelle élargie pour correspondance
+→ Remplacer la recherche exacte par un intervalle ±2 minutes autour de la date cible (T±5m) pour compenser l’instabilité des timestamps.
+
+Élargissement du traitement
+→ Passer d’une logique « dernière prédiction non évaluée » à « toutes les prédictions <24h non évaluées avec pred_5m_pct rempli ».
+
+Priorité aux données locales
+→ Lecture d’abord dans historique_prix, puis dans prix_actuels si non trouvé, sans appel externe.
+
+🛠️ Décisions prises
+Réécriture du bloc de récupération des prix pour utiliser uniquement la base locale (pas d’API).
+
+Modification de la requête SQL de sélection pour :
+
+inclure toutes les lignes <24h,
+
+filtrer sur pred_5m_pct IS NOT NULL et evolution_reelle_5m IS NULL.
+
+Application systématique de la tolérance ±2 min pour la recherche de prix T et T+5m/T-5m.
+
+📌 Prochaines étapes
+Réécrire evaluation_predictions.py selon ces règles.
+
+Tester avec la base actuelle pour vérifier qu’aucune ligne éligible n’est oubliée.
+
+Comparer temps d’exécution avec l’ancienne version pour confirmer le gain.
+🎯 Objectif de la modification
+
+Étendre la portée d’evaluation_predictions.py pour qu’il évalue toutes les prédictions :
+
+dont date_prediction est inférieure à 24h,
+
+avec pred_5m_pct non vide,
+
+et evolution_reelle_5m non encore calculée.
+
+Remplacer la recherche exacte du prix 5 minutes après par une recherche dans une fourchette
+(date_prediction + 5 min ± 2 min) en fixant FENETRE_MINUTES_LOOKUP = 2.
+
+🔧 Actions réalisées
+
+Modification du filtre SQL
+
+Ancien critère : plage fixe [now-6m, now-4m].
+
+Nouveau critère : date_prediction >= now-24h.
+
+Paramètre de recherche de prix réels
+
+Changement de FENETRE_MINUTES_LOOKUP de 1 à 2.
+
+Recherche dans historique_prix puis prix_actuels, toujours avec priorité à l’historique.
+
+Maintien d’un fonctionnement 100% base locale
+
+Confirmation qu’aucun appel à l’API (Binance/Yahoo) n’est présent.
+
+Les valeurs réelles sont uniquement récupérées depuis les tables historique_prix et prix_actuels.
+
+✅ Résultat attendu
+
+Le script va désormais évaluer beaucoup plus de lignes (toutes les prédictions des dernières 24h avec un champ pred_5m_pct renseigné).
+
+Les recherches de prix réels sont plus robustes face aux décalages horaires ou petites variations d’horodatage.
+
+Zéro dépendance externe → exécution rapide et fiable sur données déjà en base.
+🎯 Objectif
+
+Modifier les 3 scripts calculer_predictions_[méthode].py (immediates, correlation, arima) pour supprimer toute requête aux API (Yahoo Finance, Binance, etc.).
+
+La collecte des données de prix se fera désormais exclusivement via collecteur_actuels.py.
+
+Les scripts de calcul de prédiction ne doivent plus insérer de nouvelles données dans :
+
+historique_prix
+
+prix_actuels
+
+Exception : ils doivent toujours insérer prix_date dans evaluation_predictions, car le script d’évaluation en dépend.
+
+Ce prix_date doit être récupéré depuis la dernière entrée disponible dans prix_actuels ou historique_prix pour le symbole concerné.
+
+📌 Décisions
+
+Centralisation des appels API
+
+Les scripts de calcul n'interrogeront plus directement les API.
+
+collecteur_actuels.py devient l’unique point de collecte des prix en temps réel.
+
+Adaptation des INSERTS
+
+Suppression des upsert vers historique_prix et prix_actuels.
+
+Conservation des insertions dans evaluation_predictions mais avec un prix_date issu de la base locale uniquement.
+
+Maintien compatibilité avec le script evaluation_predictions.py
+
+On garde la structure de la table evaluation_predictions intacte.
+
+prix_date reste renseigné pour toutes les prédictions, basé sur la donnée la plus récente trouvée en base.
+
+📂 Fichiers impactés
+
+calculer_predictions_immediates.py
+
+calculer_predictions_correlation.py
+
+calculer_predictions_arima.py
+
+🔄 Étapes de mise en œuvre
+
+Supprimer ou désactiver les fonctions fetch_* et appels API dans les trois scripts.
+
+Adapter la récupération du prix à :
+
+Chercher d’abord dans prix_actuels (dernier relevé par symbole).
+
+Sinon, chercher dans historique_prix.
+
+Modifier les insertions :
+
+Ne garder que l’insertion dans evaluation_predictions avec prix_date issu de cette recherche.
+
+Tester chaque script pour confirmer que :
+
+Les prédictions sont toujours calculées.
+
+Les évaluations restent possibles.
+
+Aucun appel API n’est effectué.
+
+
+🎯 Objectif
+Réorganiser les routines d’exécution pour que :
+
+routine_1h ne fasse plus que l’exécution de evaluation_predictions.py.
+
+Les autres fonctions présentes auparavant dans routine_1h (détection de valeurs, collecte historique, création de matrices) soient déplacées dans une nouvelle routine routine_24h, qui s’exécutera une fois par jour.
+
+🛠️ Actions décidées
+
+Analyse du script actuel routine_1h.py et des scripts qu’il appelait :
+
+detecter_valeurs_potentiel.py
+
+collecteur_historique.py
+
+creer_matrice_prix.py
+
+creer_matrice_correlation.py
+
+evaluation_predictions.py
+
+Validation que la nouvelle routine_1h contiendra uniquement : evaluation prediction.
+
+Confirmation que la future routine_24h reprendra les autres scripts retirés de routine_1h pour centraliser les traitements lourds quotidiens.
+
+Résumé très court de la conversation :
+Tu m’as demandé de contrôler le script mise_a_jour_continue_parametres.py que tu as intégré à la routine 24h. On a confirmé qu’il fonctionne bien dans ce contexte, et on a évoqué que les prédictions ARIMA étant faites toutes les 5 minutes mais sur un pas d’1h, leur intégration ne posait pas de problème. Tu as proposé d’augmenter la fenêtre à 24h pour réduire la charge, et tu m’as demandé un script complet avec cette modification.
+
+📅 Date
+2025-08-08
+
+🎯 Sujet
+Mise en place de la prédiction globale dans le projet Jordan.
+
+📌 Actions réalisées
+Spécifications de la prédiction globale :
+
+Synthèse pondérée (a*ARIMA + b*CORRELATION + c*IMMEDIATE) / (a+b+c).
+
+Prise en compte des méthodes manquantes (poids mis à 0).
+
+Indice de confiance global calculé selon disponibilité des méthodes.
+
+Création d’un script de migration :
+
+Table parametres_globaux avec a, b, c, date_ajustement.
+
+Ajout de la colonne indice_confiance et des colonnes manquantes dans evaluation_predictions.
+
+Développement du script calculer_predictions_globales.py :
+
+Exécution toutes les 5 min dans la routine.
+
+Utilisation des dernières prédictions disponibles.
+
+Stockage dans analyse_valeurs et evaluation_predictions.
+
+Extension de evaluation_predictions.py :
+
+Évaluation 5 min inchangée.
+
+Calcul de indice_confiance pour chaque méthode.
+
+Logique spéciale pour globale si méthodes manquantes.
+
+Mise à jour de mise_a_jour_continue_parametres.py :
+
+Ajout du recalibrage de a, b, c via MAE récents.
+
+Limitation à ±10 % de la valeur précédente, avec normalisation.
+
+📈 Résultat attendu
+La prédiction globale et son indice de confiance seront générés et évalués automatiquement.
+
+Les poids a, b, c seront recalibrés chaque heure sur la base des performances récentes.
+
+Le système garantit la présence d’une prédiction globale et d’un indice de confiance pour chaque valeur suivie.

@@ -1,0 +1,24 @@
+Résumé synthétique en trois parties pour le projet Carson Initiation destiné à ChatGPT :
+
+1. Activités:
+Lors de la session du 2025-08-01, l'équipe composée de Carson et de ChatGPT a travaillé sur la correction des problèmes liés au résumé IA, notamment en améliorant le prompt pour éviter toute ambiguïté d'interprétation. Ils ont également intégré un bloc zoom clair avec les détails de l'étape active et corrigé des erreurs de typage dans la structure JSON. Enfin, ils ont ajouté une sécurité pour détecter si les données `etapes_detaillees` sont vides ou incorrectes.
+
+2. Décisions:
+Il a été décidé de ne pas modifier la structure JSON avant l'étape 7 et d'accepter temporairement la détection basée sur des données existantes, même si elles sont incohérentes. Une alerte terminale sera ajoutée pour signaler les données vides ou incorrectes de `etapes_detaillees`.
+
+3. Avancées notables:
+Cette séance a apporté des améliorations au résumé IA, à la détection dynamique des étapes et aux validations utilisateur, ainsi qu'à l'architecture et au protocole avec une nouvelle commande unifiée en fin de session. L'état actuel des étapes du projet se présente comme suit : Étapes 1 à 6 terminées, 7 en cours, 8 à 10 à venir.
+
+🔍 ZOOM SUR L’ÉTAPE EN COURS (7 – Mise à jour dynamique des états d'étapes (cochage, progression, logs, etc.) et intégration fonctionnelle des macro de modifications par l'IA locale) :
+```json
+{
+  "titre": "Mise à jour dynamique des états d’étapes (cochage, progression, logs, etc.) et intégration fonctionnelle des macro de modifications par l'IA locale",
+  "objectifs": [
+    "Mettre à jour automatiquement l’étape ‘en cours’ selon les validations",
+    "Permettre d’ajouter dynamiquement des sous-étapes ou validations utilisateur",
+    "Archiver les validations dans les logs avec date + auteur (facultatif)",
+    "Permettre la prise en charge par l'IA locale des macros de modification prévues dans le protocole carson"
+  ],
+  "etat": "en cours"
+}
+```

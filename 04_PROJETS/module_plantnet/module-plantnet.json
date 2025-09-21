@@ -1,0 +1,8 @@
+{
+  "nom": "module_plantnet",
+  "description": "Module d’identification de pathologies végétales (extension possible à PlantNet), basé sur reconnaissance d’image, base symptomatique, lien avec IA locale.",
+  "etat": {},
+  "etapes": [],
+  "etapes_detaillees": {},
+  "actif": false
+}

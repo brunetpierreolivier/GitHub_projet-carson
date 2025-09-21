@@ -1,0 +1,8 @@
+{
+  "nom": "auto_net",
+  "description": "Création d'un outil de diagnostic de panne automobile",
+  "etat": {},
+  "etapes": [],
+  "etapes_detaillees": {},
+  "actif": false
+}
